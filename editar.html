@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar Libro</title>
+</head>
+<body>
+<h1>Editar Libro</h1>
+<form method="post">
+    <input name="titulo" value="{{ libro.titulo }}"><br>
+    <input name="autor" value="{{ libro.autor }}"><br>
+    <input name="genero" value="{{ libro.genero }}"><br>
+    <input name="estado" value="{{ libro.estado }}"><br>
+    <button type="submit">Actualizar</button>
+</form>
+<a href="/">Volver</a>
+</body>
+</html>

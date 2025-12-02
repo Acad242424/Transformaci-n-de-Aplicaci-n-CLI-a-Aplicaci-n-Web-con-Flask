@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>Biblioteca</h1>
+
+<form action="/buscar" method="post">
+    <input type="text" name="termino" placeholder="Buscar...">
+    <button type="submit">Buscar</button>
+</form>
+
+<a href="/agregar">Agregar Libro</a>
+
+{% for message in get_flashed_messages(with_categories=True) %}
+<div class="{{ message[0] }}">{{ message[1] }}</div>
+{% endfor %}
+
+<table>
+<tr><th>Título</th><th>Autor</th><th>Género</th><th>Estado</th><th>Acciones</th></tr>
+{% for libro in libros %}
+<tr>
+<td>{{ libro.titulo }}</td>
+<td>{{ libro.autor }}</td>
+<td>{{ libro.genero }}</td>
+<td>{{ libro.estado }}</td>
+<td>
+<a href="/editar/{{ libro.id }}">Editar</a>
+<a href="/eliminar/{{ libro.id }}">Eliminar</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>
